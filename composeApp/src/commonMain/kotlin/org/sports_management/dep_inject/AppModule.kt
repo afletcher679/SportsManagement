@@ -1,7 +1,9 @@
 package org.sports_management.dep_inject
 
-//fun appModule() = module {
-//    commonModule,
-//    platformModule,
-//    getViewModelModule()
-//}
+import org.koin.core.module.Module
+
+fun appModule() = listOf (
+    commonModule,
+    platformModule,
+    getViewModelModule()
+)
