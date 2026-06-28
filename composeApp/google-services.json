@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "630357588704",
-    "project_id": "sportsmanagement-2eaef",
-    "storage_bucket": "sportsmanagement-2eaef.firebasestorage.app"
+    "project_number": "781075257166",
+    "project_id": "sportsmanagement-451900",
+    "storage_bucket": "sportsmanagement-451900.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:630357588704:android:9b42b50337ef4824c76e85",
+        "mobilesdk_app_id": "1:781075257166:android:0b1b12146fcb4be821301f",
         "android_client_info": {
           "package_name": "org.sports_management"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDvfFicDw_YXVWDLtxogWVtNVmBo6SaAcU"
+          "current_key": "AIzaSyC5akUz8q5e5dsNIHXteDeSfU_K4oWY2-0"
         }
       ],
       "services": {

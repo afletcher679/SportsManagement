@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     // Add the Google services Gradle plugin
-    id("com.google.gms.google-services")
+    alias(libs.plugins.googleServices)
 }
 
 kotlin {
@@ -58,15 +58,12 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             // Import the Firebase BoM
-            implementation(project.dependencies.platform(libs.firebase.bom))
+            //implementation(project.dependencies.platform(libs.firebase.bom))
 
-
-            // TODO: Add the dependencies for Firebase products you want to use
-            // When using the BoM, don't specify versions in Firebase dependencies
             implementation(libs.firebase.analytics)
             implementation(libs.firebase.ui.auth)
             implementation(libs.koin.androidx.compose)
-
+            implementation(libs.kotlinx.coroutines.android)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -77,9 +74,38 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
-            
+            implementation(project.dependencies.platform(libs.firebase.bom))
+            //implementation(libs.firebase.auth)
             implementation(libs.koin.compose.multiplatform)
+            implementation(libs.kotlinx.coroutines.core)
+            implementation("dev.gitlive:firebase-auth:2.1.0")
+
+//            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4")
         }
+        jsMain.dependencies {
+            implementation("dev.gitlive:firebase-auth:2.1.0")
+        }
+//        val iosX64Main by getting
+//        val iosArm64Main by getting{
+//            dependencies {
+//                implementation(libs.kotlinx.coroutines.core)
+//                implementation(libs.kotlinx.coroutines.android)
+//                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4")
+//            }
+//        }
+//        val iosSimulatorArm64Main by getting
+//        val iosMain by creating {
+//            dependsOn(commonMain.get())
+//            iosX64Main.dependsOn(this)
+//            iosArm64Main.dependsOn(this)
+//            iosSimulatorArm64Main.dependsOn(this)
+//
+//            dependencies {
+//                implementation(libs.kotlinx.coroutines.core)
+//                implementation(libs.kotlinx.coroutines.android)
+//                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4")
+//            }
+//        }
     }
 }
 
@@ -111,6 +137,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.firebase.auth.ktx)
     debugImplementation(compose.uiTooling)
 }
 

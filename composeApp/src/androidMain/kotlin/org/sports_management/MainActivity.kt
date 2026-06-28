@@ -11,7 +11,6 @@ class MainActivity : ComponentActivity() {
     private val greetingViewModel: GreetingViewModel by viewModel()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         setContent {
             App(greetingViewModel)
         }
